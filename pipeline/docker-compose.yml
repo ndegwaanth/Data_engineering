@@ -1,0 +1,60 @@
+services:
+  dondatabase:
+    image: postgres:18
+    container_name: dondatabase
+    environment:
+      POSTGRES_USER: anthony
+      POSTGRES_PASSWORD: sucess
+      POSTGRES_DB: crates
+    volumes:
+      - don_volume:/var/lib/postgresql
+    ports:
+      - "5433:5432"
+    networks:
+      - don-pg-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anthony -d crates"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  donpgadmin:
+    image: dpage/pgadmin4
+    container_name: donpgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: donadmin@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: donadmin
+    volumes:
+      - donpgadmin_data:/var/lib/pgadmin
+    ports:
+      - "8085:80"
+    networks:
+      - don-pg-network
+    depends_on:
+      - dondatabase
+
+  ingest:
+    build:
+      context: .
+    container_name: don_ingest
+    networks:
+      - don-pg-network
+    depends_on:
+      dondatabase:
+        condition: service_healthy
+    command:
+      - "--pg-user=anthony"
+      - "--pg-pass=sucess"
+      - "--pg-host=dondatabase"
+      - "--pg-port=5432"
+      - "--pg-db=crates"
+      - "--pg-target-table=don-nov-crates"
+      - "--path=data/NOV-INVOICES-WK3.xlsx"
+
+volumes:
+  don_volume:
+  donpgadmin_data:
+
+networks:
+  don-pg-network:
+    driver: bridge

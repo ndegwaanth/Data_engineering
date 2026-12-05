@@ -24,8 +24,8 @@ COPY src/ src/
 RUN uv sync --locked
 
 # 1st. source file 2nd. destination
-COPY pipeline.py pipeline.py
-COPY data/ data/
+COPY my_script.py .
+COPY data/ ./data/
 
 # define what to do first when the container runs
-ENTRYPOINT ["uv", "run", "python", "pipeline.py"]
+ENTRYPOINT ["uv", "run", "python", "my_script.py"]

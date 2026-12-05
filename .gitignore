@@ -3,8 +3,11 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+<<<<<<< HEAD
 *.csv
 
+=======
+>>>>>>> d7d69bfa4f55262c68225d541a49fe4d6824eb41
 # C extensions
 *.so
 
@@ -220,4 +223,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+<<<<<<< HEAD
 pipeline/data/
+=======
+>>>>>>> d7d69bfa4f55262c68225d541a49fe4d6824eb41
