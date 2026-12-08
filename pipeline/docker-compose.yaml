@@ -3,9 +3,9 @@ services:
     image: postgres:18
     container_name: dondatabase
     environment:
-      POSTGRES_USER: anthony
-      POSTGRES_PASSWORD: sucess
-      POSTGRES_DB: crates
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - don_volume:/var/lib/postgresql
     ports:
@@ -13,7 +13,7 @@ services:
     networks:
       - don-pg-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U anthony -d crates"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -22,8 +22,8 @@ services:
     image: dpage/pgadmin4
     container_name: donpgadmin
     environment:
-      PGADMIN_DEFAULT_EMAIL: donadmin@gmail.com
-      PGADMIN_DEFAULT_PASSWORD: donadmin
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
     volumes:
       - donpgadmin_data:/var/lib/pgadmin
     ports:
@@ -43,13 +43,13 @@ services:
       dondatabase:
         condition: service_healthy
     command:
-      - "--pg-user=anthony"
-      - "--pg-pass=sucess"
-      - "--pg-host=dondatabase"
-      - "--pg-port=5432"
-      - "--pg-db=crates"
-      - "--pg-target-table=don-nov-crates"
-      - "--path=data/NOV-INVOICES-WK3.xlsx"
+      - "--pg-user=${POSTGRES_USER}"
+      - "--pg-pass=${POSTGRES_PASSWORD}"
+      - "--pg-host=${PG_HOST}"
+      - "--pg-port=${PG_PORT}"
+      - "--pg-db=${POSTGRES_DB}"
+      - "--pg-target-table=${PG_TARGET_TABLE}"
+      - "--path=${PATH_TO_CRATES}"
 
 volumes:
   don_volume:
